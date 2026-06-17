@@ -1,0 +1,297 @@
+:root {
+  --bg: #f4f5f7;
+  --card-bg: #ffffff;
+  --text: #1c2330;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --accent: #2f6f4f;
+  --accent-strong: #245a3f;
+  --error-bg: #fdecec;
+  --error-border: #f3b4b4;
+  --error-text: #9b1c1c;
+  --success-bg: #ecf7ef;
+  --success-border: #b6e0c2;
+  --success-text: #1f6b3a;
+  --radius: 12px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+/* Card */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.card__route {
+  margin: 0;
+  font-size: 20px;
+}
+
+.badge {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3949ab;
+}
+
+.badge--forming {
+  background: #eef2ff;
+  color: #3949ab;
+}
+.badge--filling {
+  background: #fff5e6;
+  color: #b26a00;
+}
+.badge--full {
+  background: #f0f0f0;
+  color: #555;
+}
+
+.card__meta {
+  margin: 0 0 20px;
+  display: grid;
+  gap: 8px;
+}
+
+.card__meta-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.card__meta-row dt {
+  color: var(--muted);
+}
+
+.card__meta-row dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.card__members {
+  margin-bottom: 20px;
+}
+
+.card__members-title,
+.form__title {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.member-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.member-list__item {
+  font-size: 13px;
+  padding: 4px 10px;
+  background: #f3f4f6;
+  border-radius: 6px;
+}
+
+/* Form */
+.form {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field__label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.field__input {
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.field__input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.field__input:disabled {
+  background: #f9fafb;
+  color: var(--muted);
+}
+
+/* Buttons */
+.button {
+  padding: 11px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--accent-strong);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.button--ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.button--ghost:hover:not(:disabled) {
+  background: #f9fafb;
+}
+
+/* Notices */
+.notice {
+  padding: 14px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.notice__sub {
+  margin-top: 4px !important;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.notice--error {
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  color: var(--error-text);
+  display: grid;
+  gap: 10px;
+}
+
+.notice--success {
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
+}
+
+.notice--full {
+  background: #f3f4f6;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-top: 1px solid var(--border);
+}
+
+/* Loading */
+.card__loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  padding: 12px 0;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Demo control — deliberately fenced off (dashed, muted) so it reads as
+   reviewer scaffolding, not part of the product card. */
+.preview {
+  margin-top: 28px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  background: #fbfbfc;
+  font-size: 13px;
+}
+
+.preview__label {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.preview__select {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.preview__note {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 420px) {
+  .preview__note {
+    display: none;
+  }
+}
